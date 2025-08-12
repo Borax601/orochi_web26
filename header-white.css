@@ -436,10 +436,41 @@ header.global-header > .header-ridge-row .header-ridge-single{
 /* index: #ai-corner の上パディングを“今の半分”にする。
    いま styles.css では padding: 80px 20px; なので → 40px に上書き */
 #ai-corner{
-  padding-top: 40px !important;  /* 80 → 40 */
+  padding: 40px 20px !important;  /* 80 → 40 */
 }
 
 /* モバイルはさらに詰める場合だけ使用（任意） */
 @media (max-width: 768px){
-  #ai-corner{ padding-top: 28px !important; }
+  #ai-corner{ padding: 28px 20px !important; }
 }
+
+/* === index: 「全ての作品を見る」→各セクションの上余白の統一 === */
+/* 既に設定済みの #ai-corner と同じ数値を動画セクションにも適用する */
+
+/* #portfolio の直後が #ai-corner のケース：72px → 36px に半減（既存） */
+#portfolio + #ai-corner,
+#portfolio + #video-corner{
+  margin-top: 36px !important;
+}
+/* #ai-corner の上パディング：80 → 40 に半減（既存） */
+#ai-corner,
+#video-corner{
+  padding-top: 40px !important;
+}
+
+/* モバイルの微調整を #ai-corner に合わせる場合（任意・同値に） */
+@media (max-width: 768px){
+  #video-corner{ padding-top: 28px !important; }
+}
+
+/* === gallery: #main-content の上パディングを 0 に（ページ限定） === */
+body#page-gallery #main-content{
+  padding-top: 0 !important;   /* 150px → 0 に上書き */
+}
+
+/* もし横や下のパディングも不要なら下記を有効化（必要な方のみ） */
+/*
+body#page-gallery #main-content{
+  padding: 0 !important;
+}
+*/
