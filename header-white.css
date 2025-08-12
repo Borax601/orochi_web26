@@ -421,3 +421,25 @@ header.global-header > .header-ridge-row .header-ridge-single{
     display: block;
   }
 }
+
+/* === index: CTA(#portfolio) → #ai-corner のギャップをさらに半分に === */
+/* ページ特定の隣接セレクタでピンポイントに上書き（他には影響しない） */
+#portfolio + #ai-corner{
+  margin-top: 18px !important;  /* 36px → 18px にさらに半減 */
+}
+
+/* モバイルで更に詰めたい場合はここで個別調整（任意） */
+@media (max-width: 768px){
+  #portfolio + #ai-corner{ margin-top: 14px !important; }
+}
+
+/* index: #ai-corner の上パディングを“今の半分”にする。
+   いま styles.css では padding: 80px 20px; なので → 40px に上書き */
+#ai-corner{
+  padding-top: 40px !important;  /* 80 → 40 */
+}
+
+/* モバイルはさらに詰める場合だけ使用（任意） */
+@media (max-width: 768px){
+  #ai-corner{ padding-top: 28px !important; }
+}
